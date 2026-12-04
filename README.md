@@ -62,12 +62,18 @@ See [FD receive/Flash flow](https://released.github.io/slide_boot_loader_for_RL7
 
 ## Build and checks
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Use Windows PowerShell5.1/.NET and the project's CS+ CC-RL.
 From this Boot directory:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 Native software models are maintainer checks; normal MCU builds use CS+ and PowerShell.
 Normal MCU builds do not require Python.
@@ -152,3 +158,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
 - Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
 - Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
 - An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
+
+## Role and startup flow
+
+- Role: Boot.
+- [F24 / CAN FD Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-can-fd).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.
